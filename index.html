@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Raja Dental Clinic – Advanced Dental Care for a Perfect Smile. 5.0 Star Rated dental hospital in Yousufguda, Hyderabad.">
+    <title>Raja Dental Clinic | Advanced Dental Care, Hyderabad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50:'#e8ecf4', 100:'#c5cfe3', 200:'#8a9fc7', 300:'#4f6fab', 400:'#2a4a8a', 500:'#1a2d5e', 600:'#152450', 700:'#0f1a3d', 800:'#0a1129', 900:'#050915' },
+                        // Primary color changed from Mint to Sky Blue
+                        sky: { 50:'#f0f9ff', 100:'#e0f2fe', 200:'#bae6fd', 300:'#7dd3fc', 400:'#38bdf8', 500:'#0ea5e9', 600:'#0284c7', 700:'#0369a1', 800:'#075985', 900:'#0c4a6e' },
+                    },
+                    fontFamily: { poppins: ['Poppins','sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        /* Selection color updated to Sky Blue */
+        ::selection { background: #0ea5e9; color: #fff; }
+
+        /* Glassmorphism */
+        .glass { background: rgba(255,255,255,0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.18); }
+        .glass-dark { background: rgba(10,17,41,0.65); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.1); }
+        .glass-light { background: rgba(255,255,255,0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.35); }
+
+        /* Animations */
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes slideInRight { from{transform:translateX(100%)} to{transform:translateX(0)} }
+        @keyframes slideOutRight { from{transform:translateX(0)} to{transform:translateX(100%)} }
+        @keyframes scaleIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        @keyframes pulse-ring { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.4);opacity:0} }
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-fade-up { animation: fadeUp 0.7s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.3s ease-out forwards; }
+
+        /* Scroll reveal */
+        .reveal { opacity:0; transform:translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.active { opacity:1; transform:translateY(0); }
+
+        /* Custom scrollbar - Updated to Sky Blue */
+        ::-webkit-scrollbar { width:8px; }
+        ::-webkit-scrollbar-track { background:#0a1129; }
+        ::-webkit-scrollbar-thumb { background:#0ea5e9; border-radius:10px; }
+
+        /* Before-After slider - Updated to Sky Blue */
+        .ba-container { position:relative; overflow:hidden; border-radius:1rem; }
+        .ba-container img { display:block; width:100%; height:100%; object-fit:cover; }
+        .ba-slider { position:absolute; top:0; left:0; width:50%; height:100%; overflow:hidden; }
+        .ba-slider img { position:absolute; top:0; left:0; width:200%; max-width:none; height:100%; object-fit:cover; }
+        /* Updated handle color */
+        .ba-handle { position:absolute; top:0; bottom:0; width:4px; background:#0ea5e9; cursor:ew-resize; z-index:10; left:50%; transform:translateX(-50%); }
+        .ba-handle::after { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:40px; height:40px; background:#0ea5e9; border-radius:50%; border:3px solid #fff; box-shadow:0 4px 15px rgba(0,0,0,0.3); }
+        .ba-handle .icon { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:11; color:#fff; font-size:18px; pointer-events:none; }
+        .ba-label { position:absolute; top:12px; padding:4px 14px; border-radius:20px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; z-index:5; }
+        .ba-label-before { left:12px; background:rgba(239,68,68,0.85); color:#fff; }
+        /* Updated after label to Sky Blue */
+        .ba-label-after { right:12px; background:rgba(14,165,233,0.85); color:#fff; }
+
+        /* Testimonial carousel */
+        .testimonial-track { display:flex; transition: transform 0.5s ease; }
+
+        /* Floating button pulse - Updated to Sky Blue */
+        .enquiry-pulse::before { content:''; position:absolute; inset:-4px; border-radius:50%; background:#0ea5e9; animation:pulse-ring 1.8s ease-out infinite; z-index:-1; }
+
+        /* Mobile menu overlay */
+        .mobile-overlay { transition: opacity 0.3s ease; }
+        .mobile-panel { transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+
+        /* Service card hover - Updated to Sky Blue */
+        .service-card { transition: all 0.3s ease; border: 2px solid transparent; }
+        .service-card:hover { transform: translateY(-6px); border-color: #0ea5e9; box-shadow: 0 20px 40px rgba(14,165,233,0.15); }
+
+        /* Pricing ribbon - Updated to Sky Blue */
+        .ribbon { position:absolute; top:-5px; right:-5px; width:100px; height:100px; overflow:hidden; z-index:10; }
+        .ribbon span { position:absolute; display:block; width:160px; padding:6px 0; background:#0ea5e9; color:#fff; font-size:11px; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:1px; transform:rotate(45deg); top:22px; right:-35px; box-shadow:0 4px 12px rgba(14,165,233,0.4); }
+
+        /* Header transition */
+        .header-scrolled { background: rgba(15,26,61,0.97) !important; backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+
+    <!-- ===================== FLOATING ELEMENTS ===================== -->
+    <!-- Floating Enquiry Button - Left Side -->
+    <div id="floatingEnquiry" class="fixed left-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col items-center gap-2 cursor-pointer group" onclick="openModal()">
+        <div class="relative enquiry-pulse w-12 h-12 bg-sky-400 rounded-full flex items-center justify-center shadow-lg shadow-sky-400/30 group-hover:bg-sky-500 transition-all duration-300">
+            <span class="iconify text-white text-xl" data-icon="lucide:message-circle"></span>
+        </div>
+        <span class="text-[10px] font-bold text-sky-600 uppercase tracking-widest writing-vertical" style="writing-mode:vertical-rl; transform:rotate(180deg);">Enquiry</span>
+    </div>
+
+    <!-- Floating Social Icons - Bottom Right -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <a href="https://wa.me/917013389768" target="_blank" class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:scale-110 transition-transform duration-300" title="WhatsApp">
+            <span class="iconify text-white text-2xl" data-icon="mdi:whatsapp"></span>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="w-12 h-12 bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 rounded-full flex items-center justify-center shadow-lg shadow-pink-500/30 hover:scale-110 transition-transform duration-300" title="Instagram">
+            <span class="iconify text-white text-xl" data-icon="mdi:instagram"></span>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center shadow-lg shadow-blue-600/30 hover:scale-110 transition-transform duration-300" title="Facebook">
+            <span class="iconify text-white text-xl" data-icon="mdi:facebook"></span>
+        </a>
+    </div>
+
+    <!-- ===================== ENQUIRY MODAL ===================== -->
+    <div id="enquiryModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-navy-900/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative glass-light rounded-2xl shadow-2xl max-w-lg w-full p-8 animate-scale-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-200 hover:bg-red-100 flex items-center justify-center transition">
+                <span class="iconify text-slate-600 hover:text-red-500 text-lg" data-icon="lucide:x"></span>
+            </button>
+            <h3 class="text-2xl font-bold text-navy-700 mb-1">Book Your Appointment</h3>
+            <p class="text-slate-500 text-sm mb-6">Fill in the details below and we'll get back to you shortly.</p>
+            <form onsubmit="submitEnquiry(event)" class="space-y-4">
+                <div>
+                    <input type="text" placeholder="Full Name *" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none transition text-sm">
+                </div>
+                <div>
+                    <input type="tel" placeholder="Phone Number *" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none transition text-sm">
+                </div>
+                <div>
+                    <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none transition text-sm text-slate-500">
+                        <option>Select Treatment</option>
+                        <option>Teeth Whitening</option>
+                        <option>Dental Implants</option>
+                        <option>Dentures</option>
+                        <option>Root Canal</option>
+                        <option>Braces / Aligners</option>
+                        <option>General Check-up</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div>
+                    <textarea placeholder="Your Message" rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none transition text-sm resize-none"></textarea>
+                </div>
+                <!-- Updated Button -->
+                <button type="submit" class="w-full bg-sky-400 hover:bg-sky-500 text-white font-semibold py-3 rounded-xl transition-all duration-300 shadow-lg shadow-sky-400/30 hover:shadow-sky-500/40 text-sm uppercase tracking-wider">
+                    Submit Enquiry
+                </button>
+            </form>
+            <div id="enquirySuccess" class="hidden text-center py-8">
+                <!-- Updated Icon -->
+                <span class="iconify text-sky-400 text-5xl mx-auto mb-3" data-icon="lucide:check-circle-2"></span>
+                <h4 class="text-xl font-bold text-navy-700">Thank You!</h4>
+                <p class="text-slate-500 text-sm mt-2">We'll contact you within 30 minutes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MOBILE MENU ===================== -->
+    <div id="mobileMenu" class="fixed inset-0 z-[90] hidden">
+        <div class="mobile-overlay absolute inset-0 bg-navy-900/70 backdrop-blur-sm" onclick="closeMobileMenu()"></div>
+        <div class="mobile-panel absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-navy-800 shadow-2xl transform translate-x-full flex flex-col">
+            <div class="flex items-center justify-between p-6 border-b border-navy-600">
+                <span class="text-white font-bold text-lg">Menu</span>
+                <button onclick="closeMobileMenu()" class="w-10 h-10 rounded-full bg-navy-700 flex items-center justify-center hover:bg-red-500/20 transition">
+                    <span class="iconify text-white text-xl" data-icon="lucide:x"></span>
+                </button>
+            </div>
+            <nav class="flex-1 p-6 space-y-1">
+                <a href="#home" onclick="closeMobileMenu()" class="block py-3 px-4 text-white hover:bg-navy-700 rounded-xl transition font-medium">Home</a>
+                <a href="#about" onclick="closeMobileMenu()" class="block py-3 px-4 text-white/70 hover:bg-navy-700 hover:text-white rounded-xl transition font-medium">About Us</a>
+                <a href="#treatments" onclick="closeMobileMenu()" class="block py-3 px-4 text-white/70 hover:bg-navy-700 hover:text-white rounded-xl transition font-medium">Treatments</a>
+                <a href="#gallery" onclick="closeMobileMenu()" class="block py-3 px-4 text-white/70 hover:bg-navy-700 hover:text-white rounded-xl transition font-medium">Smile Gallery</a>
+                <a href="#pricing" onclick="closeMobileMenu()" class="block py-3 px-4 text-white/70 hover:bg-navy-700 hover:text-white rounded-xl transition font-medium">Pricing</a>
+                <a href="#testimonials" onclick="closeMobileMenu()" class="block py-3 px-4 text-white/70 hover:bg-navy-700 hover:text-white rounded-xl transition font-medium">Reviews</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="block py-3 px-4 text-white/70 hover:bg-navy-700 hover:text-white rounded-xl transition font-medium">Contact</a>
+            </nav>
+            <div class="p-6 border-t border-navy-600">
+                <!-- Updated Button -->
+                <button onclick="closeMobileMenu();openModal();" class="w-full bg-sky-400 hover:bg-sky-500 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-sky-400/30 text-sm uppercase tracking-wider">
+                    Book Appointment
+                </button>
+                <a href="tel:07013389768" class="block mt-3 text-center text-sky-400 text-sm font-medium hover:underline">
+                    <span class="iconify inline mr-1" data-icon="lucide:phone"></span> 070133 89768
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== HEADER ===================== -->
+    <!-- FIX: Changed z-80 to z-50 to fix display issues -->
+    <header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <!-- Updated Logo Color -->
+                    <div class="w-10 h-10 bg-sky-400 rounded-xl flex items-center justify-center shadow-lg shadow-sky-400/20 group-hover:shadow-sky-400/40 transition-shadow">
+                        <span class="iconify text-white text-xl" data-icon="mdi:tooth"></span>
+                    </div>
+                    <div>
+                        <span class="text-white font-bold text-lg leading-none">Raja Dental</span>
+                        <!-- Updated Subtitle Color -->
+                        <span class="block text-sky-400 text-[10px] font-semibold uppercase tracking-[3px]">Clinic</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-white font-medium text-sm hover:text-sky-400 transition-colors">Home</a>
+                    <a href="#about" class="text-white/70 font-medium text-sm hover:text-sky-400 transition-colors">About</a>
+                    <a href="#treatments" class="text-white/70 font-medium text-sm hover:text-sky-400 transition-colors">Treatments</a>
+                    <a href="#gallery" class="text-white/70 font-medium text-sm hover:text-sky-400 transition-colors">Gallery</a>
+                    <a href="#pricing" class="text-white/70 font-medium text-sm hover:text-sky-400 transition-colors">Pricing</a>
+                    <a href="#contact" class="text-white/70 font-medium text-sm hover:text-sky-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- CTA + Hamburger -->
+                <div class="flex items-center gap-4">
+                    <!-- Updated Button -->
+                    <button onclick="openModal()" class="hidden lg:flex items-center gap-2 bg-sky-400 hover:bg-sky-500 text-white font-semibold px-6 py-2.5 rounded-full transition-all shadow-lg shadow-sky-400/25 hover:shadow-sky-500/35 text-sm">
+                        <span class="iconify text-base" data-icon="lucide:calendar-check"></span>
+                        Book Appointment
+                    </button>
+                    <!-- Increased opacity of hamburger bg for better visibility -->
+                    <button onclick="openMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition">
+                        <span class="iconify text-white text-xl" data-icon="lucide:menu"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+        <!-- BG Image + Gradient -->
+        <div class="absolute inset-0">
+            <img src="hero.webp" alt="Dental Clinic" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-800/85 to-navy-700/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-900/50 to-transparent"></div>
+        </div>
+        <!-- Decorative circles - Updated to Sky Blue Tint -->
+        <div class="absolute top-20 right-20 w-72 h-72 bg-sky-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-sky-400/5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-28 pb-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="animate-fade-up">
+                    <!-- Updated Badge -->
+                    <div class="inline-flex items-center gap-2 bg-sky-400/15 border border-sky-400/30 rounded-full px-4 py-1.5 mb-6">
+                        <span class="iconify text-sky-400 text-sm" data-icon="lucide:sparkles"></span>
+                        <span class="text-sky-400 text-xs font-semibold uppercase tracking-wider">5.0 Star Rated Dental Clinic</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight mb-6">
+                        Advanced Dental Care<br>for a <span class="text-sky-400">Perfect Smile</span>
+                    </h1>
+                    <p class="text-lg text-slate-300/80 leading-relaxed mb-8 max-w-lg">
+                        Experience world-class dentistry with cutting-edge technology and compassionate care at Raja Dental Clinic, Yousufguda.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <!-- Updated Button -->
+                        <button onclick="openModal()" class="bg-sky-400 hover:bg-sky-500 text-white font-semibold px-8 py-4 rounded-full transition-all shadow-lg shadow-sky-400/30 hover:shadow-sky-500/40 text-sm uppercase tracking-wider flex items-center gap-2">
+                            <span class="iconify" data-icon="lucide:calendar-check"></span>
+                            Book Your Consultation
+                        </button>
+                        <a href="tel:07013389768" class="border border-white/20 hover:border-sky-400/50 text-white font-medium px-8 py-4 rounded-full transition-all text-sm uppercase tracking-wider flex items-center gap-2 hover:bg-white/5">
+                            <span class="iconify" data-icon="lucide:phone"></span>
+                            Call Now
+                        </a>
+                    </div>
+                    <!-- Trust badges -->
+                    <div class="flex items-center gap-6 mt-10 pt-8 border-t border-white/10">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white">10+</div>
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Years Exp.</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-white">5000+</div>
+                            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Happy Patients</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div class="flex items-center gap-1">
+                            <div class="flex text-yellow-400 text-sm">
+                                <span class="iconify" data-icon="lucide:star"></span>
+                                <span class="iconify" data-icon="lucide:star"></span>
+                                <span class="iconify" data-icon="lucide:star"></span>
+                                <span class="iconify" data-icon="lucide:star"></span>
+                                <span class="iconify" data-icon="lucide:star"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-white">5.0</div>
+                                <div class="text-[10px] text-slate-400">32 Reviews</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Image -->
+                <div class="hidden lg:block relative animate-fade-up" style="animation-delay:0.3s">
+                    <div class="relative">
+                        <img src="hero_right.webp" alt="Happy Patient Smile" class="rounded-3xl shadow-2xl shadow-black/30 w-full h-[550px] object-cover">
+                        <!-- Updated Floating Card 1 -->
+                        <div class="absolute -bottom-6 -left-6 glass rounded-2xl p-4 animate-float">
+                            <div class="flex items-center gap-3">
+                                <!-- Updated Icon Background -->
+                                <div class="w-10 h-10 bg-sky-400 rounded-full flex items-center justify-center">
+                                    <span class="iconify text-white text-lg" data-icon="lucide:shield-check"></span>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold text-sm">Painless Procedures</div>
+                                    <div class="text-white/60 text-xs">Advanced anesthesia tech</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 glass rounded-2xl p-4 animate-float" style="animation-delay:1.5s">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center">
+                                    <span class="iconify text-navy-800 text-lg" data-icon="lucide:award"></span>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold text-sm">Google Rated</div>
+                                    <div class="text-yellow-400 text-xs font-bold">5.0 ⭐ (32 Reviews)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== QUICK INFO BAR ===================== -->
+    <section class="relative z-20 -mt-16 mb-16">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="glass-light rounded-2xl shadow-2xl p-2 grid sm:grid-cols-3 gap-2">
+                <!-- Updated Icon Colors -->
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-sky-50 transition group">
+                    <div class="w-12 h-12 bg-sky-400/10 rounded-xl flex items-center justify-center group-hover:bg-sky-400 transition">
+                        <span class="iconify text-sky-500 group-hover:text-white text-xl transition" data-icon="lucide:clock"></span>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium uppercase tracking-wider">Opening Hours</div>
+                        <div class="text-sm font-bold text-navy-700">Open Till 9 PM</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-red-50 transition group">
+                    <div class="w-12 h-12 bg-red-400/10 rounded-xl flex items-center justify-center group-hover:bg-red-500 transition">
+                        <span class="iconify text-red-500 group-hover:text-white text-xl transition" data-icon="lucide:phone-call"></span>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium uppercase tracking-wider">Emergency</div>
+                        <a href="tel:07013389768" class="text-sm font-bold text-navy-700 hover:text-red-500 transition">070133 89768</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-blue-50 transition group">
+                    <div class="w-12 h-12 bg-blue-400/10 rounded-xl flex items-center justify-center group-hover:bg-blue-500 transition">
+                        <span class="iconify text-blue-500 group-hover:text-white text-xl transition" data-icon="lucide:map-pin"></span>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-500 font-medium uppercase tracking-wider">Location</div>
+                        <div class="text-sm font-bold text-navy-700">Yousufguda Main Rd</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== ABOUT US ===================== -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Collage -->
+                <div class="reveal relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="about.webp" alt="Raja Dental Clinic Exterior" class="rounded-2xl shadow-xl w-full h-64 object-cover mt-8">
+                        <img src="about_1.webp" alt="Clinic Interior" class="rounded-2xl shadow-xl w-full h-64 object-cover">
+                        <img src="about_2.webp" alt="Modern Dental Equipment" class="rounded-2xl shadow-xl w-full h-48 object-cover col-span-2">
+                    </div>
+                    <!-- Updated Floating Stat -->
+                    <div class="absolute -bottom-6 -right-6 bg-sky-400 text-white rounded-2xl p-6 shadow-xl shadow-sky-400/20">
+                        <div class="text-3xl font-extrabold">10+</div>
+                        <div class="text-sm font-medium opacity-90">Years of Excellence</div>
+                    </div>
+                </div>
+                <!-- Text Content -->
+                <div class="reveal">
+                    <!-- Updated Badge -->
+                    <div class="inline-flex items-center gap-2 bg-sky-400/10 rounded-full px-4 py-1.5 mb-4">
+                        <span class="iconify text-sky-500 text-sm" data-icon="lucide:info"></span>
+                        <span class="text-sky-600 text-xs font-semibold uppercase tracking-wider">About Us</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-navy-700 mb-6 tracking-tight">
+                        Your Trusted Partner in <span class="text-sky-500">Dental Wellness</span>
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Located on Yousufguda Main Road, Hyderabad, Raja Dental Clinic has been transforming smiles for over a decade. Our clinic combines state-of-the-art technology with a warm, patient-first approach.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        From routine check-ups to advanced implantology, our experienced team ensures every visit is comfortable, transparent, and effective. We believe everyone deserves a confident smile.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-2">
+                            <!-- Updated Icons -->
+                            <span class="iconify text-sky-500 text-lg" data-icon="lucide:check-circle-2"></span>
+                            <span class="text-sm font-medium text-navy-700">Advanced Technology</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="iconify text-sky-500 text-lg" data-icon="lucide:check-circle-2"></span>
+                            <span class="text-sm font-medium text-navy-700">Sterilized Equipment</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="iconify text-sky-500 text-lg" data-icon="lucide:check-circle-2"></span>
+                            <span class="text-sm font-medium text-navy-700">Experienced Doctors</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="iconify text-sky-500 text-lg" data-icon="lucide:check-circle-2"></span>
+                            <span class="text-sm font-medium text-navy-700">Affordable Pricing</span>
+                        </div>
+                    </div>
+                    <!-- Updated Button -->
+                    <a href="#treatments" class="inline-flex items-center gap-2 bg-navy-700 hover:bg-navy-800 text-white font-semibold px-8 py-3.5 rounded-full transition-all shadow-lg text-sm uppercase tracking-wider">
+                        Explore Treatments
+                        <span class="iconify" data-icon="lucide:arrow-right"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TREATMENTS / SERVICES ===================== -->
+    <section id="treatments" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <!-- Updated Badge -->
+                <div class="inline-flex items-center gap-2 bg-sky-400/10 rounded-full px-4 py-1.5 mb-4">
+                    <span class="iconify text-sky-500 text-sm" data-icon="lucide:stethoscope"></span>
+                    <span class="text-sky-600 text-xs font-semibold uppercase tracking-wider">Our Treatments</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-navy-700 tracking-tight">Comprehensive Dental <span class="text-sky-500">Services</span></h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">From preventive care to advanced restorations, we offer a full spectrum of dental treatments tailored to your needs.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm reveal">
+                    <!-- Updated Icon Bg -->
+                    <div class="w-14 h-14 bg-sky-400/10 rounded-2xl flex items-center justify-center mb-5">
+                        <span class="iconify text-sky-500 text-2xl" data-icon="mdi:tooth-outline"></span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-700 mb-2">Teeth Whitening</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Professional whitening treatments for a brighter, more radiant smile. Safe, effective, and long-lasting results.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm reveal">
+                    <div class="w-14 h-14 bg-sky-400/10 rounded-2xl flex items-center justify-center mb-5">
+                        <span class="iconify text-sky-500 text-2xl" data-icon="mdi:tooth-outline"></span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-700 mb-2">Dental Implants</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Permanent tooth replacement solutions with titanium implants that look, feel, and function like natural teeth.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm reveal">
+                    <div class="w-14 h-14 bg-sky-400/10 rounded-2xl flex items-center justify-center mb-5">
+                        <span class="iconify text-sky-500 text-2xl" data-icon="mdi:tooth-outline"></span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-700 mb-2">Dentures</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Custom-fitted full and partial dentures crafted for comfort, aesthetics, and optimal chewing function.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm reveal">
+                    <div class="w-14 h-14 bg-sky-400/10 rounded-2xl flex items-center justify-center mb-5">
+                        <span class="iconify text-sky-500 text-2xl" data-icon="mdi:tooth-outline"></span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-700 mb-2">Root Canal</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Painless root canal therapy using advanced rotary instruments and modern techniques to save your natural tooth.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm reveal">
+                    <div class="w-14 h-14 bg-sky-400/10 rounded-2xl flex items-center justify-center mb-5">
+                        <span class="iconify text-sky-500 text-2xl" data-icon="mdi:tooth-outline"></span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-700 mb-2">Braces & Aligners</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Orthodontic solutions including traditional braces and clear aligners for perfectly aligned teeth at any age.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="service-card bg-white rounded-2xl p-8 shadow-sm reveal">
+                    <div class="w-14 h-14 bg-sky-400/10 rounded-2xl flex items-center justify-center mb-5">
+                        <span class="iconify text-sky-500 text-2xl" data-icon="lucide:stethoscope"></span>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-700 mb-2">General Check-ups</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Comprehensive dental exams, cleanings, and preventive care to maintain your oral health year after year.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== WHY CHOOSE US ===================== -->
+    <section class="py-24 bg-navy-800 relative overflow-hidden">
+        <!-- Updated Decorative Circles -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-sky-400/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-sky-400/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <!-- Updated Badge -->
+                <div class="inline-flex items-center gap-2 bg-sky-400/15 border border-sky-400/20 rounded-full px-4 py-1.5 mb-4">
+                    <span class="iconify text-sky-400 text-sm" data-icon="lucide:award"></span>
+                    <span class="text-sky-400 text-xs font-semibold uppercase tracking-wider">Why Choose Us</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight">What Sets Us <span class="text-sky-400">Apart</span></h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass rounded-2xl p-8 text-center hover:bg-white/15 transition-all duration-300 reveal">
+                    <!-- Updated Icon Colors -->
+                    <div class="w-16 h-16 bg-sky-400/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <span class="iconify text-sky-400 text-3xl" data-icon="lucide:star"></span>
+                    </div>
+                    <div class="text-3xl font-extrabold text-white mb-1">5.0</div>
+                    <div class="text-sky-400 font-semibold text-sm mb-2">Star Rated</div>
+                    <p class="text-white/50 text-xs">Based on 32+ verified Google reviews from real patients</p>
+                </div>
+                <div class="glass rounded-2xl p-8 text-center hover:bg-white/15 transition-all duration-300 reveal">
+                    <div class="w-16 h-16 bg-sky-400/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <span class="iconify text-sky-400 text-3xl" data-icon="lucide:user-check"></span>
+                    </div>
+                    <div class="text-xl font-extrabold text-white mb-1">Expert</div>
+                    <div class="text-sky-400 font-semibold text-sm mb-2">Doctors</div>
+                    <p class="text-white/50 text-xs">Highly qualified and experienced dental professionals on staff</p>
+                </div>
+                <div class="glass rounded-2xl p-8 text-center hover:bg-white/15 transition-all duration-300 reveal">
+                    <div class="w-16 h-16 bg-sky-400/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <span class="iconify text-sky-400 text-3xl" data-icon="lucide:cpu"></span>
+                    </div>
+                    <div class="text-xl font-extrabold text-white mb-1">Advanced</div>
+                    <div class="text-sky-400 font-semibold text-sm mb-2">Technology</div>
+                    <p class="text-white/50 text-xs">Digital X-rays, rotary endo, laser dentistry & more</p>
+                </div>
+                <div class="glass rounded-2xl p-8 text-center hover:bg-white/15 transition-all duration-300 reveal">
+                    <div class="w-16 h-16 bg-sky-400/15 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <span class="iconify text-sky-400 text-3xl" data-icon="lucide:heart-pulse"></span>
+                    </div>
+                    <div class="text-xl font-extrabold text-white mb-1">Painless</div>
+                    <div class="text-sky-400 font-semibold text-sm mb-2">Procedures</div>
+                    <p class="text-white/50 text-xs">Modern anesthesia techniques for a comfortable experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SMILE GALLERY (Before/After) ===================== -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <!-- Updated Badge -->
+                <div class="inline-flex items-center gap-2 bg-sky-400/10 rounded-full px-4 py-1.5 mb-4">
+                    <span class="iconify text-sky-500 text-sm" data-icon="lucide:image"></span>
+                    <span class="text-sky-600 text-xs font-semibold uppercase tracking-wider">Smile Gallery</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-navy-700 tracking-tight">Real <span class="text-sky-500">Transformations</span></h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Drag the slider to see the before & after results of our dental treatments.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- BA 1 -->
+                <div class="reveal">
+                    <div class="ba-container h-72 md:h-80 shadow-xl" data-ba>
+                        <img src="before.webp" alt="After Treatment" class="ba-after">
+                        <div class="ba-slider" data-ba-slider>
+                            <img src="before.webp" alt="Before Treatment" class="ba-before">
+                        </div>
+                        <div class="ba-handle" data-ba-handle>
+                            <span class="icon"><span class="iconify" data-icon="lucide:move-horizontal"></span></span>
+                        </div>
+                        <span class="ba-label ba-label-before">Before</span>
+                        <span class="ba-label ba-label-after">After</span>
+                    </div>
+                    <p class="text-center text-sm font-semibold text-navy-700 mt-4">Teeth Whitening Treatment</p>
+                </div>
+                <!-- BA 2 -->
+                <div class="reveal">
+                    <div class="ba-container h-72 md:h-80 shadow-xl" data-ba>
+                        <img src="after.webp" alt="After Treatment" class="ba-after">
+                        <div class="ba-slider" data-ba-slider>
+                            <img src="after.webp" alt="Before Treatment" class="ba-before">
+                        </div>
+                        <div class="ba-handle" data-ba-handle>
+                            <span class="icon"><span class="iconify" data-icon="lucide:move-horizontal"></span></span>
+                        </div>
+                        <span class="ba-label ba-label-before">Before</span>
+                        <span class="ba-label ba-label-after">After</span>
+                    </div>
+                    <p class="text-center text-sm font-semibold text-navy-700 mt-4">Dental Implant Restoration</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section id="testimonials" class="py-24 relative overflow-hidden" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);">
+        <!-- Updated Decorative Circle -->
+        <div class="absolute top-10 right-10 w-64 h-64 bg-sky-400/10 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <!-- Updated Badge -->
+                <div class="inline-flex items-center gap-2 bg-sky-400/10 rounded-full px-4 py-1.5 mb-4">
+                    <span class="iconify text-sky-500 text-sm" data-icon="lucide:message-square"></span>
+                    <span class="text-sky-600 text-xs font-semibold uppercase tracking-wider">Testimonials</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-navy-700 tracking-tight">What Our Patients <span class="text-sky-500">Say</span></h2>
+            </div>
+            <!-- Carousel -->
+            <div class="relative reveal">
+                <div class="overflow-hidden rounded-2xl">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <!-- Review 1 -->
+                        <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] px-3">
+                            <div class="bg-white/70 backdrop-blur-md border border-white/50 rounded-2xl p-6 shadow-sm h-full">
+                                <div class="flex text-yellow-400 text-sm mb-3">
+                                    <span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span>
+                                </div>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">"Absolutely the best dental clinic in Yousufguda! The doctors are extremely patient and the clinic is spotlessly clean. My teeth whitening results were amazing."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-navy-700 rounded-full flex items-center justify-center text-white font-bold text-sm">PK</div>
+                                    <div>
+                                        <div class="text-sm font-bold text-navy-700">Priya K.</div>
+                                        <div class="text-xs text-slate-400">via Google Reviews</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] px-3">
+                            <div class="bg-white/70 backdrop-blur-md border border-white/50 rounded-2xl p-6 shadow-sm h-full">
+                                <div class="flex text-yellow-400 text-sm mb-3">
+                                    <span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span>
+                                </div>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">"I was terrified of root canals but the team at Raja Dental made it completely painless. The follow-up care was exceptional. Highly recommended!"</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-white font-bold text-sm">RS</div>
+                                    <div>
+                                        <div class="text-sm font-bold text-navy-700">Rajesh S.</div>
+                                        <div class="text-xs text-slate-400">via Google Reviews</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 3 -->
+                        <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] px-3">
+                            <div class="bg-white/70 backdrop-blur-md border border-white/50 rounded-2xl p-6 shadow-sm h-full">
+                                <div class="flex text-yellow-400 text-sm mb-3">
+                                    <span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span>
+                                </div>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">"Got my dental implants done here. It's been 2 years and they feel just like natural teeth. The pricing was transparent with no hidden costs."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-navy-500 rounded-full flex items-center justify-center text-white font-bold text-sm">AM</div>
+                                    <div>
+                                        <div class="text-sm font-bold text-navy-700">Anitha M.</div>
+                                        <div class="text-xs text-slate-400">via Google Reviews</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 4 -->
+                        <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] px-3">
+                            <div class="bg-white/70 backdrop-blur-md border border-white/50 rounded-2xl p-6 shadow-sm h-full">
+                                <div class="flex text-yellow-400 text-sm mb-3">
+                                    <span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span>
+                                </div>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">"My kids love visiting this clinic! The dentists are so friendly and gentle. The play area in the waiting room is a nice touch for families."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-sm">VR</div>
+                                    <div>
+                                        <div class="text-sm font-bold text-navy-700">Venkat R.</div>
+                                        <div class="text-xs text-slate-400">via Google Reviews</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 5 -->
+                        <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] px-3">
+                            <div class="bg-white/70 backdrop-blur-md border border-white/50 rounded-2xl p-6 shadow-sm h-full">
+                                <div class="flex text-yellow-400 text-sm mb-3">
+                                    <span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span><span class="iconify" data-icon="lucide:star"></span>
+                                </div>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">"Best dental clinic in Hyderabad! I travelled from Secunderabad for my aligners treatment. The results speak for themselves. Thank you, Raja Dental!"</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">SL</div>
+                                    <div>
+                                        <div class="text-sm font-bold text-navy-700">Sneha L.</div>
+                                        <div class="text-xs text-slate-400">via Google Reviews</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carousel Controls -->
+                <div class="flex items-center justify-center gap-4 mt-8">
+                    <button onclick="slideTestimonial(-1)" class="w-10 h-10 rounded-full bg-navy-700 hover:bg-navy-800 flex items-center justify-center transition shadow">
+                        <span class="iconify text-white text-lg" data-icon="lucide:chevron-left"></span>
+                    </button>
+                    <div class="flex gap-2" id="carouselDots"></div>
+                    <button onclick="slideTestimonial(1)" class="w-10 h-10 rounded-full bg-navy-700 hover:bg-navy-800 flex items-center justify-center transition shadow">
+                        <span class="iconify text-white text-lg" data-icon="lucide:chevron-right"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PRICING ===================== -->
+    <section id="pricing" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <!-- Updated Badge -->
+                <div class="inline-flex items-center gap-2 bg-sky-400/10 rounded-full px-4 py-1.5 mb-4">
+                    <span class="iconify text-sky-500 text-sm" data-icon="lucide:indian-rupee"></span>
+                    <span class="text-sky-600 text-xs font-semibold uppercase tracking-wider">Transparent Pricing</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-navy-700 tracking-tight">Affordable <span class="text-sky-500">Pricing</span></h2>
+                <p class="text-slate-500 mt-4">No hidden charges. Quality dental care at honest prices.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Basic -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-sky-400/30 transition-all duration-300 hover:shadow-xl reveal">
+                    <h3 class="text-lg font-bold text-navy-700 mb-1">Basic Care</h3>
+                    <p class="text-slate-400 text-sm mb-6">Essential dental services</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-extrabold text-navy-700">₹500</span>
+                        <span class="text-slate-400 text-sm">/ consultation</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><span class="iconify text-sky-500" data-icon="lucide:check"></span> Dental Examination</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><span class="iconify text-sky-500" data-icon="lucide:check"></span> X-Ray (if needed)</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><span class="iconify text-sky-500" data-icon="lucide:check"></span> Treatment Plan</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><span class="iconify text-slate-300" data-icon="lucide:x"></span> Scaling & Polishing</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-400"><span class="iconify text-slate-300" data-icon="lucide:x"></span> Whitening Session</li>
+                    </ul>
+                    <button onclick="openModal()" class="w-full border-2 border-navy-700 text-navy-700 hover:bg-navy-700 hover:text-white font-semibold py-3 rounded-xl transition-all text-sm uppercase tracking-wider">
+                        Get Started
+                    </button>
+                </div>
+                <!-- Popular -->
+                <div class="relative bg-navy-700 rounded-2xl p-8 border-2 border-sky-400 shadow-2xl shadow-sky-400/10 reveal transform md:-translate-y-4">
+                    <div class="ribbon"><span>Popular</span></div>
+                    <h3 class="text-lg font-bold text-white mb-1">Premium Care</h3>
+                    <p class="text-white/50 text-sm mb-6">Most chosen package</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-extrabold text-white">₹2,999</span>
+                        <span class="text-white/50 text-sm">/ session</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-white/80"><span class="iconify text-sky-400" data-icon="lucide:check"></span> Complete Examination</li>
+                        <li class="flex items-center gap-2 text-sm text-white/80"><span class="iconify text-sky-400" data-icon="lucide:check"></span> Full X-Ray & Scan</li>
+                        <li class="flex items-center gap-2 text-sm text-white/80"><span class="iconify text-sky-400" data-icon="lucide:check"></span> Scaling & Polishing</li>
+                        <li class="flex items-center gap-2 text-sm text-white/80"><span class="iconify text-sky-400" data-icon="lucide:check"></span> Whitening Session</li>
+                        <li class="flex items-center gap-2 text-sm text-white/40"><span class="iconify text-white/20" data-icon="lucide:x"></span> Implant Consultation</li>
+                    </ul>
+                    <!-- Updated Button -->
+                    <button onclick="openModal()" class="w-full bg-sky-400 hover:bg-sky-500 text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-sky-400/30 text-sm uppercase tracking-wider">
+                        Book Now
+                    </button>
+                </div>
+                <!-- Complete -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-sky-400/30 transition-all duration-300 hover:shadow-xl reveal">
+                    <h3 class="text-lg font-bold text-navy-700 mb-1">Complete Care</h3>
+                    <p class="text-slate-400 text-sm mb-6">Full dental restoration</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-extrabold text-navy-700">₹14,999</span>
+                        <span class="text-slate-400 text-sm">/ package</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><span class="iconify text-sky-500" data-icon="lucide:check"></span> Everything in Premium</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><span class="iconify text-sky-500" data-icon="lucide:check"></span> Implant Consultation</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><span class="iconify text-sky-500" data-icon="lucide:check"></span> 2 Follow-up Visits</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><span class="iconify text-sky-500" data-icon="lucide:check"></span> Priority Scheduling</li>
+                        <li class="flex items-center gap-2 text-sm text-slate-600"><span class="iconify text-sky-500" data-icon="lucide:check"></span> Night Guard Included</li>
+                    </ul>
+                    <button onclick="openModal()" class="w-full border-2 border-navy-700 text-navy-700 hover:bg-navy-700 hover:text-white font-semibold py-3 rounded-xl transition-all text-sm uppercase tracking-wider">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== EVENTS / HEALTH CAMPS ===================== -->
+    <section class="py-20 bg-gradient-to-r from-navy-800 to-navy-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <!-- Updated Border Circles -->
+            <div class="absolute top-10 left-10 w-40 h-40 border border-sky-400/30 rounded-full"></div>
+            <div class="absolute bottom-10 right-20 w-60 h-60 border border-sky-400/20 rounded-full"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <!-- Updated Badge -->
+                    <div class="inline-flex items-center gap-2 bg-sky-400/15 border border-sky-400/20 rounded-full px-4 py-1.5 mb-4">
+                        <span class="iconify text-sky-400 text-sm" data-icon="lucide:calendar-heart"></span>
+                        <span class="text-sky-400 text-xs font-semibold uppercase tracking-wider">Upcoming Events</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight mb-4">Free Dental <span class="text-sky-400">Health Camp</span></h2>
+                    <p class="text-white/60 leading-relaxed mb-6">
+                        Join us for our monthly community dental health camp! Free check-ups, consultations, and oral hygiene awareness sessions for all ages.
+                    </p>
+                    <div class="flex flex-wrap gap-6 mb-8">
+                        <div class="flex items-center gap-2">
+                            <span class="iconify text-sky-400 text-lg" data-icon="lucide:calendar"></span>
+                            <span class="text-white text-sm font-medium">Every 2nd Sunday</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="iconify text-sky-400 text-lg" data-icon="lucide:clock"></span>
+                            <span class="text-white text-sm font-medium">9:00 AM – 1:00 PM</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="iconify text-sky-400 text-lg" data-icon="lucide:map-pin"></span>
+                            <span class="text-white text-sm font-medium">Raja Hospital Premises</span>
+                        </div>
+                    </div>
+                    <!-- Updated Button -->
+                    <button onclick="openModal()" class="bg-sky-400 hover:bg-sky-500 text-white font-semibold px-8 py-3.5 rounded-full transition-all shadow-lg shadow-sky-400/25 text-sm uppercase tracking-wider">
+                        Register for Free
+                    </button>
+                </div>
+                <div class="reveal">
+                    <div class="glass rounded-2xl p-8">
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-white/5 rounded-xl p-6">
+                                <!-- Updated Text Color -->
+                                <div class="text-3xl font-extrabold text-sky-400 mb-1">500+</div>
+                                <div class="text-white/60 text-xs uppercase tracking-wider">Patients Screened</div>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-6">
+                                <div class="text-3xl font-extrabold text-sky-400 mb-1">Free</div>
+                                <div class="text-white/60 text-xs uppercase tracking-wider">Consultations</div>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-6">
+                                <div class="text-3xl font-extrabold text-sky-400 mb-1">12</div>
+                                <div class="text-white/60 text-xs uppercase tracking-wider">Camps Per Year</div>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-6">
+                                <div class="text-3xl font-extrabold text-sky-400 mb-1">100%</div>
+                                <div class="text-white/60 text-xs uppercase tracking-wider">Free of Cost</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACT / MAP ===================== -->
+    <section id="contact" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <!-- Updated Badge -->
+                <div class="inline-flex items-center gap-2 bg-sky-400/10 rounded-full px-4 py-1.5 mb-4">
+                    <span class="iconify text-sky-500 text-sm" data-icon="lucide:map-pin"></span>
+                    <span class="text-sky-600 text-xs font-semibold uppercase tracking-wider">Find Us</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-navy-700 tracking-tight">Visit <span class="text-sky-500">Raja Dental Clinic</span></h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-10">
+                <div class="reveal">
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden h-full min-h-[400px]">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4!2d78.4!3d17.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDI1JzQ4LjAiTiA3OMKwMjQnMDAuMCJF!5e0!3m2!1sen!2sin!4v1700000000000" width="100%" height="100%" style="border:0; min-height:400px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="rounded-2xl"></iframe>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="bg-white rounded-2xl shadow-lg p-8 h-full flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-navy-700 mb-6">Get in Touch</h3>
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-4">
+                                    <!-- Updated Icon Colors -->
+                                    <div class="w-10 h-10 bg-sky-400/10 rounded-xl flex items-center justify-center shrink-0">
+                                        <span class="iconify text-sky-500 text-lg" data-icon="lucide:map-pin"></span>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-navy-700">Address</div>
+                                        <div class="text-sm text-slate-500">Yousufguda Main Road, Near Raja Hospital, Hyderabad – 500073</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 bg-sky-400/10 rounded-xl flex items-center justify-center shrink-0">
+                                        <span class="iconify text-sky-500 text-lg" data-icon="lucide:phone"></span>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-navy-700">Phone</div>
+                                        <!-- Updated Link Color -->
+                                        <a href="tel:07013389768" class="text-sm text-sky-600 hover:text-sky-700 font-medium">070133 89768</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 bg-sky-400/10 rounded-xl flex items-center justify-center shrink-0">
+                                        <span class="iconify text-sky-500 text-lg" data-icon="lucide:clock"></span>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-navy-700">Working Hours</div>
+                                        <div class="text-sm text-slate-500">Mon–Sat: 9:30 AM – 9:00 PM</div>
+                                        <div class="text-sm text-slate-500">Sunday: 9:30 AM – 2:00 PM</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 bg-sky-400/10 rounded-xl flex items-center justify-center shrink-0">
+                                        <span class="iconify text-sky-500 text-lg" data-icon="lucide:mail"></span>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-navy-700">Email</div>
+                                        <a href="mailto:info@rajadental.in" class="text-sm text-sky-600 hover:text-sky-700 font-medium">info@rajadental.in</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Updated Button -->
+                        <button onclick="openModal()" class="mt-8 w-full bg-sky-400 hover:bg-sky-500 text-white font-semibold py-3.5 rounded-xl transition-all shadow-lg shadow-sky-400/25 text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+                            <span class="iconify" data-icon="lucide:calendar-check"></span>
+                            Book Appointment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-navy-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-navy-700">
+                <!-- Col 1: Logo & Bio -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <!-- Updated Logo Color -->
+                        <div class="w-10 h-10 bg-sky-400 rounded-xl flex items-center justify-center">
+                            <span class="iconify text-white text-xl" data-icon="mdi:tooth"></span>
+                        </div>
+                        <div>
+                            <span class="text-white font-bold text-lg leading-none">Raja Dental</span>
+                            <!-- Updated Subtitle Color -->
+                            <span class="block text-sky-400 text-[10px] font-semibold uppercase tracking-[3px]">Clinic</span>
+                        </div>
+                    </div>
+                    <p class="text-white/40 text-sm leading-relaxed mb-4">Advanced dental care with a personal touch. Transforming smiles in Yousufguda, Hyderabad for over a decade.</p>
+                    <div class="flex gap-3">
+                        <a href="https://wa.me/917013389768" class="w-9 h-9 bg-navy-700 hover:bg-green-500 rounded-lg flex items-center justify-center transition">
+                            <span class="iconify text-white text-base" data-icon="mdi:whatsapp"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-navy-700 hover:bg-pink-500 rounded-lg flex items-center justify-center transition">
+                            <span class="iconify text-white text-base" data-icon="mdi:instagram"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 bg-navy-700 hover:bg-blue-600 rounded-lg flex items-center justify-center transition">
+                            <span class="iconify text-white text-base" data-icon="mdi:facebook"></span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-white/40 hover:text-sky-400 text-sm transition">Home</a></li>
+                        <li><a href="#about" class="text-white/40 hover:text-sky-400 text-sm transition">About Us</a></li>
+                        <li><a href="#treatments" class="text-white/40 hover:text-sky-400 text-sm transition">Treatments</a></li>
+                        <li><a href="#gallery" class="text-white/40 hover:text-sky-400 text-sm transition">Smile Gallery</a></li>
+                        <li><a href="#pricing" class="text-white/40 hover:text-sky-400 text-sm transition">Pricing</a></li>
+                        <li><a href="#contact" class="text-white/40 hover:text-sky-400 text-sm transition">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- Col 3: Contact Info -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2 text-white/40 text-sm">
+                            <!-- Updated Icon Color -->
+                            <span class="iconify text-sky-400 mt-0.5 shrink-0" data-icon="lucide:map-pin"></span>
+                            Yousufguda Main Rd, Hyderabad 500073
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="iconify text-sky-400 shrink-0" data-icon="lucide:phone"></span>
+                            <a href="tel:07013389768" class="text-white/40 hover:text-sky-400 text-sm transition">070133 89768</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="iconify text-sky-400 shrink-0" data-icon="lucide:mail"></span>
+                            <a href="mailto:info@rajadental.in" class="text-white/40 hover:text-sky-400 text-sm transition">info@rajadental.in</a>
+                        </li>
+                        <li class="flex items-start gap-2 text-white/40 text-sm">
+                            <span class="iconify text-sky-400 mt-0.5 shrink-0" data-icon="lucide:clock"></span>
+                            Mon–Sat: 9:30 AM – 9 PM<br>Sun: 9:30 AM – 2 PM
+                        </li>
+                    </ul>
+                </div>
+                <!-- Col 4: Newsletter -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Stay Updated</h4>
+                    <p class="text-white/40 text-sm mb-4">Subscribe for dental tips, camp alerts, and special offers.</p>
+                    <form onsubmit="subscribeNewsletter(event)" class="space-y-3">
+                        <input type="email" placeholder="Your email" required class="w-full px-4 py-2.5 bg-navy-700 border border-navy-600 rounded-xl text-white text-sm placeholder:text-white/30 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 outline-none transition">
+                        <!-- Updated Button -->
+                        <button type="submit" class="w-full bg-sky-400 hover:bg-sky-500 text-white font-semibold py-2.5 rounded-xl transition text-sm uppercase tracking-wider">
+                            Subscribe
+                        </button>
+                    </form>
+                    <!-- Updated Text Color -->
+                    <div id="subscribeMsg" class="hidden mt-2 text-sky-400 text-xs font-medium">✓ Subscribed successfully!</div>
+                </div>
+            </div>
+            <!-- Bottom Bar -->
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-white/30 text-sm">© 2025 Raja Dental Clinic. All rights reserved.</p>
+                <p class="text-white/30 text-sm">Designed by <a href="https://techyora.in/" target="_blank" class="text-sky-400 hover:text-sky-300 font-semibold transition">Techyora</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script>
+        // ===== HEADER SCROLL =====
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        function openMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.remove('hidden');
+            menu.classList.add('flex');
+            setTimeout(() => {
+                menu.querySelector('.mobile-panel').style.transform = 'translateX(0)';
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.querySelector('.mobile-panel').style.transform = 'translateX(100%)';
+            setTimeout(() => {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 350);
+        }
+
+        // ===== ENQUIRY MODAL =====
+        function openModal() {
+            const modal = document.getElementById('enquiryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            const modal = document.getElementById('enquiryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            // Reset form
+            document.getElementById('enquirySuccess').classList.add('hidden');
+            modal.querySelector('form').classList.remove('hidden');
+            modal.querySelector('form').reset();
+        }
+        function submitEnquiry(e) {
+            e.preventDefault();
+            const form = e.target;
+            form.classList.add('hidden');
+            document.getElementById('enquirySuccess').classList.remove('hidden');
+            setTimeout(() => closeModal(), 3000);
+        }
+
+        // ===== NEWSLETTER =====
+        function subscribeNewsletter(e) {
+            e.preventDefault();
+            document.getElementById('subscribeMsg').classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => document.getElementById('subscribeMsg').classList.add('hidden'), 4000);
+        }
+
+        // ===== TESTIMONIAL CAROUSEL =====
+        let currentSlide = 0;
+        const track = document.getElementById('testimonialTrack');
+        const slides = track.children;
+        const totalSlides = slides.length;
+
+        function getVisibleSlides() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 768) return 2;
+            return 1;
+        }
+        function getMaxSlide() {
+            return Math.max(0, totalSlides - getVisibleSlides());
+        }
+        function updateCarousel() {
+            const visibleSlides = getVisibleSlides();
+            const slideWidth = 100 / visibleSlides;
+            track.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
+            updateDots();
+        }
+        function slideTestimonial(dir) {
+            currentSlide = Math.max(0, Math.min(getMaxSlide(), currentSlide + dir));
+            updateCarousel();
+        }
+        function updateDots() {
+            const dotsContainer = document.getElementById('carouselDots');
+            const maxSlide = getMaxSlide();
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i <= maxSlide; i++) {
+                const dot = document.createElement('button');
+                // Updated Dot Colors
+                dot.className = `w-2 h-2 rounded-full transition-all ${i === currentSlide ? 'bg-sky-400 w-6' : 'bg-slate-300'}`;
+                dot.onclick = () => { currentSlide = i; updateCarousel(); };
+                dotsContainer.appendChild(dot);
+            }
+        }
+        window.addEventListener('resize', () => { currentSlide = Math.min(currentSlide, getMaxSlide()); updateCarousel(); });
+        updateCarousel();
+
+        // ===== BEFORE/AFTER SLIDER =====
+        document.querySelectorAll('[data-ba]').forEach(container => {
+            const slider = container.querySelector('[data-ba-slider]');
+            const handle = container.querySelector('[data-ba-handle]');
+            let isDragging = false;
+
+            function updateSlider(x) {
+                const rect = container.getBoundingClientRect();
+                let pos = (x - rect.left) / rect.width;
+                pos = Math.max(0.05, Math.min(0.95, pos));
+                slider.style.width = (pos * 100) + '%';
+                handle.style.left = (pos * 100) + '%';
+            }
+
+            handle.addEventListener('mousedown', () => isDragging = true);
+            handle.addEventListener('touchstart', () => isDragging = true, { passive: true });
+            
+            document.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+            document.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); }, { passive: true });
+            
+            document.addEventListener('mouseup', () => isDragging = false);
+            document.addEventListener('touchend', () => isDragging = false);
+
+            container.addEventListener('click', (e) => updateSlider(e.clientX));
+        });
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== COUNTER ANIMATION =====
+        function animateCounters() {
+            document.querySelectorAll('[data-counter]').forEach(counter => {
+                const target = parseInt(counter.dataset.counter);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) { current = target; clearInterval(timer); }
+                    counter.textContent = Math.floor(current);
+                }, 30);
+            });
+        }
+    </script>
+</body>
+</html>
